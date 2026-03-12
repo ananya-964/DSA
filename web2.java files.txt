@@ -1,0 +1,126 @@
+import java.util.*;
+
+class Memory {
+    String category;
+    String description;
+    int expense;
+
+    Memory(String c,String d,int e){
+        category=c;
+        description=d;
+        expense=e;
+    }
+
+    public String toString(){
+        return category+" - "+description+" - ₹"+expense;
+    }
+}
+
+public class LifeReceiptsDS {
+
+    // Linear Search
+    static void searchMemory(ArrayList<Memory> list,String key){
+        boolean found=false;
+
+        for(Memory m:list){
+            if(m.category.equalsIgnoreCase(key)){
+                System.out.println("Found: "+m);
+                found=true;
+            }
+        }
+
+        if(!found)
+            System.out.println("No memory found");
+    }
+
+    // Bubble Sort by expense
+    static void sortMemories(ArrayList<Memory> list){
+
+        for(int i=0;i<list.size()-1;i++){
+            for(int j=0;j<list.size()-i-1;j++){
+
+                if(list.get(j).expense > list.get(j+1).expense){
+
+                    Memory temp=list.get(j);
+                    list.set(j,list.get(j+1));
+                    list.set(j+1,temp);
+                }
+            }
+        }
+
+        System.out.println("Sorted by Expense:");
+        for(Memory m:list)
+            System.out.println(m);
+    }
+
+    public static void main(String[] args) {
+
+        // ArrayList (Storage)
+        ArrayList<Memory> memories=new ArrayList<>();
+
+        memories.add(new Memory("Cafe","Coffee with friends",250));
+        memories.add(new Memory("Movie","Watched Avengers",400));
+        memories.add(new Memory("Travel","Beach trip",2000));
+
+        System.out.println("All Memories:");
+        for(Memory m:memories)
+            System.out.println(m);
+
+        System.out.println();
+
+        // Searching
+        System.out.println("Searching Cafe memories:");
+        searchMemory(memories,"Cafe");
+
+        System.out.println();
+
+        // Sorting
+        sortMemories(memories);
+
+        System.out.println();
+
+        // Stack (recent memories)
+        Stack<String> stack=new Stack<>();
+
+        stack.push("Cafe visit");
+        stack.push("Movie night");
+        stack.push("Beach trip");
+
+        System.out.println("Recent Memory (Stack Peek): "+stack.peek());
+
+        System.out.println();
+
+        // Queue (processing tasks)
+        Queue<String> queue=new LinkedList<>();
+
+        queue.add("Upload Cafe Photo");
+        queue.add("Upload Movie Ticket");
+        queue.add("Upload Travel Bill");
+
+        System.out.println("Processing: "+queue.remove());
+        System.out.println("Next Task: "+queue.peek());
+
+        System.out.println();
+
+        // HashMap (category expense lookup)
+        HashMap<String,Integer> map=new HashMap<>();
+
+        map.put("Cafe",250);
+        map.put("Movie",400);
+        map.put("Travel",2000);
+
+        System.out.println("Expense for Travel: ₹"+map.get("Travel"));
+
+        System.out.println();
+
+        // Total expense calculation
+        int total=0;
+
+        for(Memory m:memories)
+            total+=m.expense;
+
+        System.out.println("Total Memories: "+memories.size());
+        System.out.println("Total Expense: ₹"+total);
+
+    }
+}
